@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: store-assistant
+  datasource:
+    url: jdbc:h2:mem:store-assistant;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+logging:
+  file:
+    name: ${STORE_ASSISTANT_LOG_FILE:logs/store-assistant.log}
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%mdc{stage:-boot}] [%mdc{traceId:- }-%mdc{spanId:- }] %logger{36} : %msg%n"
+
+store-assistant:
+  demo:
+    stage: stage-1
+  ai:
+    enabled: true
+    provider: ${STORE_ASSISTANT_AI_PROVIDER:openai}
+#    provider: ${STORE_ASSISTANT_AI_PROVIDER:ollama}
+    api-key: ${OPENAI_API_KEY:}
+    ollama-base-url: ${STORE_ASSISTANT_AI_OLLAMA_BASE_URL:http://localhost:11434}
+    model-name: ${STORE_ASSISTANT_AI_MODEL_NAME:gpt-4.1-nano}
+#    model-name: ${STORE_ASSISTANT_AI_MODEL_NAME:llama3.1}
+    fallback-model-name: ${STORE_ASSISTANT_AI_FALLBACK_MODEL_NAME:}
+    temperature: 0.8
+    log-requests: true
+    log-responses: true
+    response-mode: TEXT
+    output-guardrail-max-retries: 2
+    chat-memory-max-messages: 20
+  rag:
+    corpus-path: policy-corpus
+    top-k: 5
+    min-score: 0.5
+    hybrid-enabled: false
+    dense-top-k: 8
+    lexical-top-k: 8
+    lexical-min-score: 0.1
+    rrf-k: 60
+    chunk-size: 300
+    chunk-overlap: 40
+    pgvector:
+      enabled: false
+      fallback-to-in-memory-on-error: true
+      drop-table-first: true
+      host: ${STORE_ASSISTANT_RAG_PGVECTOR_HOST:localhost}
+      port: ${STORE_ASSISTANT_RAG_PGVECTOR_PORT:5432}
+      database: ${STORE_ASSISTANT_RAG_PGVECTOR_DATABASE:storeassistant}
+      user: ${STORE_ASSISTANT_RAG_PGVECTOR_USER:storeassistant}
+      password: ${STORE_ASSISTANT_RAG_PGVECTOR_PASSWORD:storeassistant}
+      schema: ${STORE_ASSISTANT_RAG_PGVECTOR_SCHEMA:store_assistant}
+      table: ${STORE_ASSISTANT_RAG_PGVECTOR_TABLE:rag_segments}
+
+features:
+  rag: false
+  hybrid: false
+  observability: false
+  guardrails: false
+  tools:
+    read: false
+    write: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      transport: http
+      endpoint: ${STORE_ASSISTANT_OTLP_TRACING_ENDPOINT:http://localhost:4320/v1/traces}

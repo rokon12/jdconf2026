@@ -1,0 +1,245 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none", "thresholds": { "mode": "absolute", "steps": [{ "value": null, "color": "blue" }] }, "color": { "mode": "fixed", "fixedColor": "blue" } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "id": 10,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "auto" },
+      "targets": [{ "expr": "store_assistant_chat_latency_seconds_count", "refId": "A" }],
+      "title": "Total Requests",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none", "thresholds": { "mode": "absolute", "steps": [{ "value": null, "color": "purple" }] }, "color": { "mode": "fixed", "fixedColor": "purple" } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 },
+      "id": 11,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "auto" },
+      "targets": [{ "expr": "sum(store_assistant_tokens_sum{type=\"total\"})", "refId": "A" }],
+      "title": "Total Tokens",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none", "thresholds": { "mode": "absolute", "steps": [{ "value": null, "color": "green" }] }, "color": { "mode": "fixed", "fixedColor": "green" } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 },
+      "id": 12,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "auto" },
+      "targets": [{ "expr": "sum(store_assistant_tokens_sum{type=\"input\"})", "legendFormat": "input", "refId": "A" }],
+      "title": "Input Tokens",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none", "thresholds": { "mode": "absolute", "steps": [{ "value": null, "color": "orange" }] }, "color": { "mode": "fixed", "fixedColor": "orange" } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 },
+      "id": 13,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "auto" },
+      "targets": [{ "expr": "sum(store_assistant_tokens_sum{type=\"output\"})", "refId": "A" }],
+      "title": "Output Tokens",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s", "thresholds": { "mode": "absolute", "steps": [{ "value": null, "color": "green" }, { "value": 3, "color": "yellow" }, { "value": 10, "color": "red" }] }, "color": { "mode": "thresholds" } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 0 },
+      "id": 14,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "auto" },
+      "targets": [{ "expr": "store_assistant_chat_latency_seconds_max", "refId": "A" }],
+      "title": "Slowest Request",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none", "thresholds": { "mode": "absolute", "steps": [{ "value": null, "color": "cyan" }] }, "color": { "mode": "fixed", "fixedColor": "cyan" } }
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 },
+      "id": 15,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value", "graphMode": "none", "textMode": "auto" },
+      "targets": [{ "expr": "sum(store_assistant_tool_calls_total)", "refId": "A" }],
+      "title": "Total Tool Calls",
+      "type": "stat"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "id": 1,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        { "expr": "rate(store_assistant_chat_latency_seconds_sum[$__rate_interval]) / rate(store_assistant_chat_latency_seconds_count[$__rate_interval])", "legendFormat": "chat avg", "refId": "A" },
+        { "expr": "rate(store_assistant_inference_latency_seconds_sum[$__rate_interval]) / rate(store_assistant_inference_latency_seconds_count[$__rate_interval])", "legendFormat": "inference avg", "refId": "B" },
+        { "expr": "rate(store_assistant_retrieval_latency_seconds_sum[$__rate_interval]) / rate(store_assistant_retrieval_latency_seconds_count[$__rate_interval])", "legendFormat": "retrieval avg", "refId": "C" },
+        { "expr": "sum by (tool) (rate(store_assistant_tool_latency_seconds_sum[$__rate_interval]) / rate(store_assistant_tool_latency_seconds_count[$__rate_interval]))", "legendFormat": "tool: {{tool}}", "refId": "D" }
+      ],
+      "title": "Latency Breakdown",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "reqps" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "id": 2,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        { "expr": "rate(store_assistant_chat_latency_seconds_count[$__rate_interval])", "legendFormat": "chat", "refId": "A" },
+        { "expr": "rate(store_assistant_retrieval_latency_seconds_count[$__rate_interval])", "legendFormat": "retrieval", "refId": "B" },
+        { "expr": "sum by (tool) (rate(store_assistant_tool_calls_total[$__rate_interval]))", "legendFormat": "tool: {{tool}}", "refId": "C" }
+      ],
+      "title": "Throughput",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 12 },
+      "id": 20,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        { "expr": "sum(store_assistant_tokens_sum{type=\"input\"}) by (model)", "legendFormat": "input ({{model}})", "refId": "A" },
+        { "expr": "sum(store_assistant_tokens_sum{type=\"output\"}) by (model)", "legendFormat": "output ({{model}})", "refId": "B" }
+      ],
+      "title": "Token Usage (Cumulative)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 12 },
+      "id": 21,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        { "expr": "sum by (tool, outcome) (store_assistant_tool_calls_total)", "legendFormat": "{{tool}} ({{outcome}})", "refId": "A" }
+      ],
+      "title": "Tool Calls by Name",
+      "type": "bargauge",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "showUnfilled": true
+      }
+    },
+
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "none" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 20 },
+      "id": 30,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        { "expr": "sum by (outcome) (store_assistant_retrieval_requests_total)", "legendFormat": "{{outcome}}", "refId": "A" }
+      ],
+      "title": "Retrieval Outcomes",
+      "type": "piechart",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "legend": { "displayMode": "list", "placement": "right" },
+        "tooltip": { "mode": "single" },
+        "pieType": "donut"
+      }
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 20 },
+      "id": 31,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        { "expr": "rate(store_assistant_inference_latency_seconds_sum[$__rate_interval]) / rate(store_assistant_inference_latency_seconds_count[$__rate_interval])", "legendFormat": "avg inference", "refId": "A" },
+        { "expr": "store_assistant_inference_latency_seconds_max", "legendFormat": "max inference", "refId": "B" }
+      ],
+      "title": "LLM Inference Latency",
+      "type": "timeseries"
+    },
+
+    {
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 28 },
+      "id": 3,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [{ "expr": "{job=\"store-assistant-app\"}", "queryType": "range", "refId": "A" }],
+      "title": "Application Logs",
+      "type": "logs"
+    },
+
+    {
+      "datasource": { "type": "tempo", "uid": "tempo" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 38 },
+      "id": 40,
+      "targets": [{ "queryType": "search", "limit": 20, "refId": "A" }],
+      "title": "Recent Traces",
+      "type": "traces"
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["store-assistant"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "timezone": "browser",
+  "title": "Store Assistant Overview",
+  "version": 3
+}

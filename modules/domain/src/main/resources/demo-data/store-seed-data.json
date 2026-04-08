@@ -1,0 +1,115 @@
+{
+  "products": [
+    {
+      "sku": "HDPH-100",
+      "name": "True North QuietComfort",
+      "category": "HEADPHONES",
+      "description": "Wireless noise-canceling headphones from the Canadian demo path."
+    },
+    {
+      "sku": "HDPH-200",
+      "name": "Auralis Studio Pro",
+      "category": "HEADPHONES",
+      "description": "Studio monitoring headphones used as a contrast product."
+    },
+    {
+      "sku": "SPKR-330",
+      "name": "Nimbus Mini Speaker",
+      "category": "AUDIO",
+      "description": "Portable Bluetooth speaker for non-headphone catalogue queries."
+    }
+  ],
+  "inventory": [
+    {
+      "sku": "HDPH-100",
+      "region": "CA",
+      "availableQuantity": 18
+    },
+    {
+      "sku": "HDPH-100",
+      "region": "UK",
+      "availableQuantity": 12
+    },
+    {
+      "sku": "HDPH-100",
+      "region": "US",
+      "availableQuantity": 4
+    },
+    {
+      "sku": "HDPH-200",
+      "region": "UK",
+      "availableQuantity": 0
+    },
+    {
+      "sku": "SPKR-330",
+      "region": "UK",
+      "availableQuantity": 23
+    }
+  ],
+  "prices": [
+    {
+      "sku": "HDPH-100",
+      "region": "CA",
+      "amount": 269.99,
+      "currency": "CAD"
+    },
+    {
+      "sku": "HDPH-100",
+      "region": "UK",
+      "amount": 249.99,
+      "currency": "GBP"
+    },
+    {
+      "sku": "HDPH-100",
+      "region": "US",
+      "amount": 279.99,
+      "currency": "USD"
+    },
+    {
+      "sku": "HDPH-200",
+      "region": "UK",
+      "amount": 199.00,
+      "currency": "GBP"
+    },
+    {
+      "sku": "SPKR-330",
+      "region": "UK",
+      "amount": 89.50,
+      "currency": "GBP"
+    }
+  ],
+  "orders": [
+    {
+      "id": 100045,
+      "sku": "HDPH-100",
+      "quantity": 1,
+      "region": "UK",
+      "status": "IN_TRANSIT",
+      "summary": "Order left the Birmingham hub and is due tomorrow."
+    },
+    {
+      "id": 100046,
+      "sku": "SPKR-330",
+      "quantity": 2,
+      "region": "UK",
+      "status": "PROCESSING",
+      "summary": "Order has been confirmed and is being prepared for dispatch."
+    },
+    {
+      "id": 100047,
+      "sku": "HDPH-200",
+      "quantity": 1,
+      "region": "US",
+      "status": "DELIVERED",
+      "summary": "Order was delivered to the customer on March 25."
+    },
+    {
+      "id": 100048,
+      "sku": "HDPH-100",
+      "quantity": 2,
+      "region": "CA",
+      "status": "OUT_FOR_DELIVERY",
+      "summary": "Order is out for delivery in Toronto today."
+    }
+  ]
+}

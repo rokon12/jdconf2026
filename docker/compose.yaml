@@ -1,0 +1,86 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: store-assistant-postgres
+    environment:
+      POSTGRES_DB: storeassistant
+      POSTGRES_USER: storeassistant
+      POSTGRES_PASSWORD: storeassistant
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  tempo:
+    image: grafana/tempo:2.7.2
+    container_name: store-assistant-tempo
+    command:
+      - "-config.file=/etc/tempo.yaml"
+    ports:
+      - "3200:3200"
+      - "4317:4317"
+      - "4318:4318"
+    volumes:
+      - ./tempo/tempo.yaml:/etc/tempo.yaml:ro
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.122.1
+    container_name: store-assistant-otel
+    command:
+      - "--config=/etc/otelcol/config.yaml"
+    depends_on:
+      - tempo
+    ports:
+      - "4319:4317"
+      - "4320:4318"
+    volumes:
+      - ./otel/collector.yaml:/etc/otelcol/config.yaml:ro
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: store-assistant-grafana
+    depends_on:
+      - prometheus
+      - loki
+      - tempo
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    container_name: store-assistant-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+
+  loki:
+    image: grafana/loki:3.5.0
+    container_name: store-assistant-loki
+    command:
+      - "-config.file=/etc/loki/config.yaml"
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./loki/loki.yaml:/etc/loki/config.yaml:ro
+
+  promtail:
+    image: grafana/promtail:3.5.0
+    container_name: store-assistant-promtail
+    command:
+      - "-config.file=/etc/promtail/config.yaml"
+    depends_on:
+      - loki
+    volumes:
+      - ./promtail/promtail.yaml:/etc/promtail/config.yaml:ro
+      - ../logs:/var/log/store-assistant:ro
